@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arb-bot"
+version = "0.1.0"
+description = "Cross-platform prediction market arbitrage bot."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "SQLAlchemy>=2.0",
+    "aiosqlite>=0.20",
+    "cryptography>=43.0",
+    "greenlet>=3.0",
+    "httpx>=0.27",
+    "fastapi>=0.115",
+    "orjson>=3.10",
+    "prometheus-client>=0.20",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "py-clob-client>=0.25",
+    "tenacity>=8.2",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
