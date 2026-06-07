@@ -230,7 +230,7 @@ Opportunity -> ExecutionBatch -> Orders -> Fills -> Position -> PositionLegs
 
 It does not call Polymarket or Kalshi order placement APIs.
 
-## Backtesting And Resume Metrics
+## Backtesting
 
 The historical backtest replays persisted quote snapshots for confirmed matches. It pairs quotes by timestamp tolerance, detects arbitrage, and then simulates paper trades with conservative execution constraints.
 
@@ -263,14 +263,6 @@ min_depth_contracts = 25
 cooldown_minutes = 10.0
 quote_pair_tolerance_sec = 5.0
 ```
-
-Resume-safe wording:
-
-```text
-Built a prediction-market arbitrage backtester that processed X paired quote snapshots across Y confirmed matched markets and simulated $Z paper PnL under conservative fill, fee, slippage, depth, and cooldown assumptions.
-```
-
-Do not claim real trading profit unless real capital was used.
 
 ## Running Locally
 
@@ -477,4 +469,3 @@ GitHub Actions runs tests on pushes to `main`; deployment is blocked unless the 
 - `LIVE_TRADING=true` is blocked at startup.
 - Backtest PnL is simulated paper PnL, not realized profit.
 - Matching quality matters more than raw opportunity count.
-- Do not use backtest metrics for a resume claim until there is enough data: ideally 7 days of quote history and 20+ confirmed matched markets.
